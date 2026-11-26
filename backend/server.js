@@ -1,12 +1,8 @@
-const { createServer } = require('node:http');
-
-const hostname = '127.0.0.1';
+const express = require('express');
+const app = require('./app.js');
 const port = 8080;
-const server = createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Hello World');
-});
-server.listen(port, hostname, () => {
-  console.log(`Server running at http://${hostname}:${port}/`);
+
+
+app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
 });
